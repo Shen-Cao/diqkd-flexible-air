@@ -127,9 +127,18 @@ python data/data4eat-sep/calibration-data-analysis-sep.py
 python data/data4eat-sep/diqkd-analysis-sep.py
 ```
 
-**Step 3**: Run a real-data reconciliation or a Monte-Carlo validation —
-see [`src/eat-sep/README.md`](src/eat-sep/README.md) for the complete
-workflow, CLI reference, memory requirements, and verified results.
+**Step 3**: Run a real-data reconciliation or a Monte-Carlo validation.
+The programs in `src/eat-sep/` resolve their data, configuration, and library
+paths relative to the current working directory, so change into that directory
+first:
+
+```bash
+cd src/eat-sep
+```
+
+Then follow [`src/eat-sep/README.md`](src/eat-sep/README.md) for the complete
+workflow, CLI reference, memory requirements, and verified results. (The
+calibration commands in Step 2 are run from the repository root.)
 
 ## The Ion–ion Demo (Nature 2026 Experiment)
 

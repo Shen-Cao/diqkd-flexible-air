@@ -40,7 +40,8 @@
 #   python ir-raw-chsh.py                          # pure shortening, BER=0.1825, SCL=32
 #   python ir-raw-chsh.py --eff-stages 1.04 1.05 1.06   # focus on specific stages
 #   python ir-raw-chsh.py --save-result --eff-stages 1.05 1.10  # save Alice/Bob result .npy
-#   python ir-raw-chsh.py 0.181 2868 10000 32      # other trims need matching .pc files (see README)
+#   Other BERs or trims require matching .pc and frozen_bits files;
+#   the repository ships only the 0.1825 and 0.0365 configurations.
 # """
 import sys
 import os

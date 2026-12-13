@@ -35,7 +35,8 @@
 #   python ir-raw-keygen.py                              # defaults: BER=0.0365, S=187329, P=0, L=8
 #   python ir-raw-keygen.py --eff-stages 1.04 1.05 1.06  # focus on specific efficiency stages
 #   python ir-raw-keygen.py --save-result --eff-stages 1.05 1.10  # save Alice/Bob result .npy
-#   python ir-raw-keygen.py 0.038 187329 0 8             # other BERs need matching .pc files (see README)
+#   Other BERs require matching .pc and frozen_bits files; the repository
+#   ships only the 0.0365 configuration for this codec.
 # """
 import sys
 import os

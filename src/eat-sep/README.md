@@ -18,6 +18,11 @@ $\mathcal{S}$ (pure shortening), whose codeword bits are zero by construction
 and therefore known to both parties. Channel reliability files live in
 `conf/polar/sp-bsc/`.
 
+**Working directory.** Except for §1 (calibration), which is run from the
+repository root, all commands in this file are run from `src/eat-sep/`. The
+programs resolve `../../data/...`, `../../conf/...`, and the py_aff3ct build
+path relative to that directory.
+
 ---
 
 ## Programs
@@ -83,10 +88,10 @@ python ir-raw-chsh.py --eff-stages 1.04 1.05 1.06
 python ir-raw-chsh.py --save-result --eff-stages 1.05 1.10
 
 # High-SCL experiment (SCL=64 or 128 also work)
-python ir-raw-chsh.py 0.1825 0 12871 64
+python ir-raw-chsh.py 0.1825 12871 0 64
 
-# Other BER / trimming combos need matching .pc files (see below)
-python ir-raw-chsh.py 0.185 2868 10000 32
+# Other BERs or trims require matching .pc and frozen_bits files;
+# the repository ships only the 0.1825 and 0.0365 configurations.
 ```
 
 **Key CLI arguments:**
@@ -140,8 +145,8 @@ python ir-raw-keygen.py --eff-stages 1.04 1.05 1.06
 # Save the reconciliation result as .npy
 python ir-raw-keygen.py --save-result --eff-stages 1.05 1.10
 
-# Other BERs need matching .pc files (see below)
-python ir-raw-keygen.py 0.038 187329 0 8
+# Other BERs require matching .pc and frozen_bits files;
+# the repository ships only the 0.0365 configuration for this codec.
 ```
 
 **Key CLI arguments:**
