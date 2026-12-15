@@ -14,8 +14,9 @@
 #   4. LLR pipeline: BSC LLR fed directly to the CA-SCL decoder; the LLRs at
 #      the known-zero (shortened) padding positions are amplified INSIDE the
 #      decoder via its 'set_known_bits' task.
-#   5. Pure shortening: S = N - L = 12871, P = 0.  (Other trims also work
-#      provided matching S+P reliability files exist; see README.)
+#   5. Pure shortening only: S = N - L = 12871, P = 0.  Puncturing is retained
+#      only in the negative-result study (study-puncturing/README.md) and is
+#      not compatible with this decoder.
 #
 # BGL theory recap (Bioglio, Gabry, Land 2017), shortening branch:
 #   - Shortening positions S are the LAST S bit-reversal indices. Their
@@ -40,7 +41,7 @@
 #   python ir-raw-chsh.py                          # pure shortening, BER=0.1825, SCL=32
 #   python ir-raw-chsh.py --eff-stages 1.04 1.05 1.06   # focus on specific stages
 #   python ir-raw-chsh.py --save-result --eff-stages 1.05 1.10  # save Alice/Bob result .npy
-#   Other BERs or trims require matching .pc and frozen_bits files;
+#   Other BERs or shortening lengths require matching .pc and frozen_bits files;
 #   the repository ships only the 0.1825 and 0.0365 configurations.
 # """
 import sys
@@ -98,7 +99,7 @@ shannon_H2 = lambda x: -x * np.log2(x) - (1 - x) * np.log2(1 - x) if 0 < x < 1 e
 # CLI
 # ============================================================
 parser = argparse.ArgumentParser(
-    description='AIR pipeline for CHSH rounds (separate IR, joint S+P polar code).',
+    description='AIR pipeline for CHSH rounds (separate IR, pure-shortening polar code).',
     formatter_class=argparse.RawDescriptionHelpFormatter,
 )
 parser.add_argument('assumed_ber', type=float, nargs='?', default=DEFAULT_BER,

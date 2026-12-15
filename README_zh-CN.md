@@ -56,7 +56,7 @@ diqkd-flexible-air/
 │   └── pe2idx.py                 # PE 表 → 信道可靠性索引转换工具
 ├── conf/
 │   └── polar/
-│       ├── sp-bsc/               # 联合 S+P 可靠性文件（独立 IR 编解码器）
+│       ├── sp-bsc/               # 纯截短（P=0）可靠性文件（独立 IR 编解码器）
 │       └── bsc/                  # 离子–离子演示的可靠性文件（N=2^17）
 ├── log/
 │   ├── eat-diqkd-sep/            # 独立 IR 演示与蒙特卡洛结果日志
@@ -109,11 +109,12 @@ pip install -r requirements_pip.txt
 
 ## 快速开始
 
-**步骤 1**：解压 gzip 压缩的信道可靠性表（使用 union bound 的 keygen 程序
-需要——默认效率分级的 `ir-raw-keygen.py`、蒙特卡洛仿真与演示笔记本）：
+**步骤 1**：解压 gzip 压缩的信道可靠性表（`-k` 保留已提交的 `.gz` 压缩包；
+使用 union bound 的 keygen 程序需要——默认效率分级的 `ir-raw-keygen.py`、
+蒙特卡洛仿真与演示笔记本）：
 
 ```bash
-gunzip conf/polar/sp-bsc/frozen_bits_mu=40_N=20_p=0.0365_shortened=187329_punctured=0.txt.gz
+gunzip -k conf/polar/sp-bsc/frozen_bits_mu=40_N=20_p=0.0365_shortened=187329_punctured=0.txt.gz
 ```
 
 **步骤 2**：冒烟测试校准分析（仅依赖 numpy，无需 py_aff3ct）：
@@ -123,8 +124,15 @@ python data/data4eat-sep/calibration-data-analysis-sep.py
 python data/data4eat-sep/diqkd-analysis-sep.py
 ```
 
-**步骤 3**：运行实数据协调或蒙特卡洛验证——完整的工作流、CLI 参考、
-内存需求与经验证结果见 [`src/eat-sep/README.md`](src/eat-sep/README.md)。
+**步骤 3**：运行实数据协调或蒙特卡洛验证。`src/eat-sep/` 中的程序按当前工作目录
+解析数据、配置和库路径，因此请先进入该目录：
+
+```bash
+cd src/eat-sep
+```
+
+然后按照 [`src/eat-sep/README.md`](src/eat-sep/README.md) 操作，其中包含完整的
+工作流、CLI 参考、内存需求与经验证结果。（步骤 2 的校准命令仍在仓库根目录运行。）
 
 ## 离子–离子演示（Nature 2026 实验）
 
@@ -154,10 +162,11 @@ python qkd-air-demo-alice.py   # 终端 2
 
 ### 极化码配置
 
-- BGL 构造（截短与打孔）可处理 2 的幂之间的任意码长；本次发布的两套码均
-  采用纯截短（$S = N - L$，$P = 0$）
+- BGL 构造（截短）可处理 2 的幂之间的任意码长；本次发布的两套码均采用
+  纯截短（$S = N - L$，$P = 0$）。打孔变体仅保留在负结果研究中，与本译码器
+  不兼容（见 [src/eat-sep/study-puncturing/README.md](src/eat-sep/study-puncturing/README.md)）
 - 冻结比特位置由信道可靠性（采用假定设计 BER 的 BSC 信道）确定，并排除
-  截短（以及存在时的打孔）位置
+  截短位置
 - `conf/polar/sp-bsc/` 中的配置文件遵循 `.pc` 格式
 
 > 信道可靠性数据文件由论文 _How to Construct Polar Codes_ ([Arxiv 链接](https://arxiv.org/abs/1105.6164) 或 [IEEE TIT](https://ieeexplore.ieee.org/document/6557004)) 中的算法生成，该算法在 [PolarCodes-Encoding-Decoding-Construction](https://github.com/YuYongRun/PolarCodes-Encoding-Decoding-Construction) 中用 MATLAB 实现，在 [PolarCodeForQKD](https://github.com/cfxtby/PolarCodeForQKD) 中用 C++ 实现，并在 [polar-fbgen-rust](https://github.com/Shen-Cao/polar-fbgen-rust) 中用 Rust 重写。

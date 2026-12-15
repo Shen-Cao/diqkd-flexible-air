@@ -121,7 +121,9 @@ CRC status, decode time.
 **Purpose:** Run the AIR reconciliation pipeline on real ZZ key-gen data from
 `data/data4eat-sep/`. Extracts key-gen rounds (~861k pairs), applies SNSPD
 correction + AIR flip (CHSH flip skipped for Z-basis rounds), then reconciles
-via a pure-shortening BGL polar code at $N=2^{20}$ ($S=187{,}329$, $P=0$; the code path still supports puncturing, but it is not used in the released configuration — see src/eat-sep/study-puncturing/README.md).
+via a pure-shortening BGL polar code at $N=2^{20}$ ($S=187{,}329$, $P=0$; the
+code retains a puncturing branch only for the negative-result study, and it is
+not usable with this decoder — see [study-puncturing/README.md](study-puncturing/README.md)).
 
 **Dependencies:** py_aff3ct, `data/data4eat-sep/*.npy`,
 `conf/polar/sp-bsc/*shortened*punctured*.pc` and the matching frozen_bits
@@ -469,7 +471,7 @@ src/eat-sep/
 Related directories:
 
 ```text
-conf/polar/sp-bsc/         ← joint S+P polar code files (.pc + frozen_bits + positions)
+conf/polar/sp-bsc/         ← pure-shortening polar code files (P=0; .pc + frozen_bits + positions)
 data/data4eat-sep/         ← raw experimental data (.npy) + analysis programs
                              (diqkd-analysis-sep.py, calibration-data-analysis-sep.py)
 log/eat-diqkd-sep/         ← runtime logs
@@ -563,10 +565,11 @@ used by all program defaults and by the committed logs:
 (`frozen_bits_mu=40_N=20_p=0.0365_*.txt`, ~100 MB uncompressed) exceeds
 sensible repository sizes and is stored gzip'd. Before running
 `ir-raw-keygen.py` with the default stage schedule, the keygen MC simulation,
-or the keygen demo notebooks, unpack it once:
+or the keygen demo notebooks, unpack it once (the `-k` flag keeps the tracked
+`.gz` archive):
 
 ```bash
-gunzip conf/polar/sp-bsc/frozen_bits_mu=40_N=20_p=0.0365_shortened=187329_punctured=0.txt.gz
+gunzip -k conf/polar/sp-bsc/frozen_bits_mu=40_N=20_p=0.0365_shortened=187329_punctured=0.txt.gz
 ```
 
 **Other configurations.** Reliability files for any other ($N$, $S$, $P$, BER)

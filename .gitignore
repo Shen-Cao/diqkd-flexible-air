@@ -1,4 +1,6 @@
 __pycache__
+*.pyc
+.ipynb_checkpoints/
 .vscode
 develop
 *.dot
@@ -8,3 +10,4 @@ tmp/
 .sisyphus/
 .omo/
 .opencode/
+conf/polar/sp-bsc/frozen_bits_mu=40_N=20_p=0.0365_shortened=187329_punctured=0.txt
